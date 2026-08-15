@@ -123,12 +123,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* ---------- 8) Popup campaña "Estamos contigo" (Reportes por Terremoto) ---------- */
 (function () {
-  var KEY = 'ep_terremoto_v1';
+  var KEY = 'ep_terremoto_v2';
   var PORTAL = 'https://portal.emporiobienes.com/';
-  // Solo en la página de inicio
+  // Solo en la página de Arrendatarios
   var P = location.pathname;
-  var isHome = (P === '/' || P === '' || /\/index\.html?$/i.test(P));
-  if (!isHome) return;
+  var isArrendatarios = /\/arrendatarios\.html?$/i.test(P);
+  if (!isArrendatarios) return;
   try {
     if (sessionStorage.getItem(KEY) === '1') return;    // solo una vez por sesión
   } catch (e) {}
