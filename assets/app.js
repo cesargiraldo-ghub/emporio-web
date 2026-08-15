@@ -125,8 +125,11 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
   var KEY = 'ep_terremoto_v1';
   var PORTAL = 'https://portal.emporiobienes.com/';
+  // Solo en la página de inicio
+  var P = location.pathname;
+  var isHome = (P === '/' || P === '' || /\/index\.html?$/i.test(P));
+  if (!isHome) return;
   try {
-    if (/admin/i.test(location.pathname)) return;      // no mostrar en el panel
     if (sessionStorage.getItem(KEY) === '1') return;    // solo una vez por sesión
   } catch (e) {}
 
@@ -149,8 +152,8 @@ document.addEventListener('DOMContentLoaded', function () {
     o.setAttribute('aria-modal', 'true');
     o.setAttribute('aria-label', 'Reportes por terremoto');
     o.innerHTML =
+      '<button class="ep-close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg></button>' +
       '<div class="ep-card">' +
-        '<button class="ep-close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>' +
         '<img class="ep-logo" src="/assets/logo-emporio-dark.png" alt="Emporio Bienes y Capitales">' +
         '<div class="ep-head">' +
           '<svg class="ep-pulse" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 20h4l3-12 5 24 3-12h7"/></svg>' +
@@ -183,8 +186,10 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.appendChild(o);
     requestAnimationFrame(function () { requestAnimationFrame(function () { o.classList.add('ep-show'); }); });
 
+    var timer = null;
     function markSeen() { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
     function close() {
+      if (timer) { clearTimeout(timer); timer = null; }
       o.classList.remove('ep-show');
       markSeen();
       document.removeEventListener('keydown', onKey);
@@ -197,6 +202,8 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('keydown', onKey);
     // El botón navega al portal (mismo tab); el tracking lo captura el bind global de data-track
     o.querySelector('.ep-btn').addEventListener('click', markSeen);
+    // Cierre automático a los 15 segundos
+    timer = setTimeout(close, 15000);
   }
 
   function launch() { setTimeout(show, 800); }

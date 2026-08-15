@@ -537,13 +537,13 @@ footer.site-footer { padding: 4rem 0 2rem; border-top: 1px solid var(--glass-bor
 /* =========================================================
    Popup campaña "Estamos contigo" — Reportes por Terremoto
    ========================================================= */
-.ep-overlay{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;overflow-y:auto}
+.ep-overlay{position:fixed;inset:0;z-index:999999;display:flex;padding:20px;background:rgba(8,8,10,.82);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .ep-overlay.ep-show{opacity:1;visibility:visible}
-.ep-card{position:relative;width:100%;max-width:452px;max-height:94vh;overflow-y:auto;background:#fff;color:#1c1c1e;border-radius:26px;padding:30px 28px 22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);font-family:var(--ff-body);transform:translateY(14px) scale(.98);transition:transform .38s var(--ease)}
+.ep-card{position:relative;margin:auto;width:100%;max-width:452px;background:#fff;color:#1c1c1e;border-radius:26px;padding:30px 28px 22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);font-family:var(--ff-body);transform:translateY(14px) scale(.98);transition:transform .38s var(--ease)}
 .ep-overlay.ep-show .ep-card{transform:none}
-.ep-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1.6px solid #c9c9cf;background:#fff;color:#8a8a90;display:grid;place-items:center;cursor:pointer;transition:.2s;z-index:2}
-.ep-close:hover{border-color:var(--rojo);color:var(--rojo)}
-.ep-close svg{width:16px;height:16px}
+.ep-close{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:none;background:#fff;color:#1a1a1a;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s;z-index:1000000;box-shadow:0 4px 14px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}
+.ep-close:hover{background:var(--rojo);color:#fff}
+.ep-close svg{width:20px;height:20px}
 .ep-logo{display:block;width:150px;max-width:52%;height:auto;margin:0 0 6px -2px}
 .ep-head{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
 .ep-pulse{width:22px;height:34px;flex-shrink:0;color:var(--rojo)}
@@ -571,4 +571,4 @@ footer.site-footer { padding: 4rem 0 2rem; border-top: 1px solid var(--glass-bor
 .ep-btn .ep-btn-arw{width:20px;height:20px}
 .ep-foot{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:.8rem;color:#4a4a50;margin-top:12px}
 .ep-foot svg{width:16px;height:16px;color:var(--rojo);flex-shrink:0;filter:drop-shadow(0 1.5px 2.5px rgba(0,0,0,.5))}
-@media(max-width:480px){.ep-card{padding:26px 20px 20px}.ep-title{font-size:2.3rem}.ep-word b{font-size:1.3rem}.ep-step>span:last-child{font-size:.94rem}}
+@media(max-width:480px){.ep-card{padding:26px 20px 20px}.ep-title{font-size:2.3rem}.ep-step>span:last-child{font-size:.94rem}.ep-close{width:50px;height:50px;top:12px;right:12px}.ep-close svg{width:24px;height:24px}}
