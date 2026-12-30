@@ -535,7 +535,7 @@ footer.site-footer { padding: 4rem 0 2rem; border-top: 1px solid var(--glass-bor
 .feat::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--rojo); flex: 0 0 auto; }
 
 /* =========================================================
-   Popup campaña "Estamos contigo" — Reportes por Terremoto
+   Popup "Cambios 2027" — nuevo portal / documentos anteriores
    ========================================================= */
 .ep-overlay{position:fixed;inset:0;z-index:999999;display:flex;padding:20px;background:rgba(8,8,10,.82);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .ep-overlay.ep-show{opacity:1;visibility:visible}
@@ -545,33 +545,26 @@ footer.site-footer { padding: 4rem 0 2rem; border-top: 1px solid var(--glass-bor
 .ep-close:hover{background:var(--rojo);color:#fff}
 .ep-close svg{width:20px;height:20px}
 .ep-logo{display:block;width:150px;max-width:52%;height:auto;margin:0 0 6px -2px}
-.ep-head{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
-.ep-pulse{width:22px;height:34px;flex-shrink:0;color:var(--rojo)}
-.ep-title{font-family:var(--ff-display);font-weight:700;font-size:2.7rem;line-height:.9;color:#141416}
+.ep-title{font-family:var(--ff-display);font-weight:700;font-size:2.2rem;line-height:1.08;color:#141416;margin:10px 0 12px}
 .ep-title i{display:block;font-style:italic;color:var(--rojo)}
-.ep-intro{font-size:.98rem;line-height:1.5;color:#3a3a40;margin-bottom:16px}
-.ep-r{color:var(--rojo);font-weight:700}
-.ep-steps{background:#f6f6f8;border:1px solid #ececf0;border-radius:18px;padding:14px 18px;position:relative}
-.ep-step{display:flex;align-items:center;gap:14px;padding:8px 0;position:relative;z-index:1}
-.ep-ico{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:var(--rojo);display:grid;place-items:center}
-.ep-ico svg{width:18px;height:18px;color:#fff}
-.ep-step>span:last-child{font-size:1rem;color:#2a2a30;line-height:1.3}
-.ep-steps::before{content:"";position:absolute;left:35px;top:34px;bottom:34px;border-left:2px dashed rgba(226,0,26,.35)}
-.ep-attach{display:flex;align-items:center;gap:14px;padding:14px 2px 2px}
-.ep-oico{width:40px;height:40px;flex-shrink:0;border-radius:50%;border:2px solid var(--rojo);display:grid;place-items:center}
-.ep-oico svg{width:18px;height:18px;color:var(--rojo)}
-.ep-attach>span:last-child{font-size:.92rem;line-height:1.45;color:#3a3a40}
-.ep-div{height:1px;background:#ececf0;margin:14px 0}
-.ep-empathy{display:flex;align-items:flex-start;gap:14px}
-.ep-heart{width:38px;height:38px;flex-shrink:0;color:var(--rojo);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-.ep-empathy p{font-size:.92rem;line-height:1.5;color:#3a3a40}
-.ep-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:18px 0 6px;padding:15px 20px;border-radius:100px;background:linear-gradient(135deg,var(--rojo),var(--rojo-deep));color:#fff;font-family:var(--ff-body);font-weight:700;font-size:1.18rem;text-decoration:none;box-shadow:0 14px 30px -8px rgba(244,6,10,.55);transition:.2s}
-.ep-btn:hover{transform:translateY(-2px);box-shadow:0 18px 38px -8px rgba(244,6,10,.7)}
-.ep-btn .ep-btn-doc{width:22px;height:22px}
-.ep-btn .ep-btn-arw{width:20px;height:20px}
-.ep-foot{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:.8rem;color:#4a4a50;margin-top:12px}
-.ep-foot svg{width:16px;height:16px;color:var(--rojo);flex-shrink:0;filter:drop-shadow(0 1.5px 2.5px rgba(0,0,0,.5))}
-@media(max-width:480px){.ep-card{padding:26px 20px 20px}.ep-title{font-size:2.3rem}.ep-step>span:last-child{font-size:.94rem}.ep-close{width:50px;height:50px;top:12px;right:12px}.ep-close svg{width:24px;height:24px}}
+.ep-intro{font-size:1rem;line-height:1.5;color:#3a3a40;margin-bottom:16px}
+.ep-box{background:#f6f6f8;border:1px solid #ececf0;border-radius:18px;padding:18px;margin-top:12px}
+.ep-new{background:#fff3f3;border-color:#ffd3d4}
+.ep-box h3{font-family:var(--ff-body);font-weight:700;font-size:1.1rem;line-height:1.3;color:#141416;margin:0 0 4px}
+.ep-box p{font-size:.95rem;line-height:1.45;color:#3a3a40;margin:0}
+.ep-btn{display:block;text-align:center;margin-top:14px;padding:13px 20px;border-radius:100px;background:linear-gradient(135deg,var(--rojo),var(--rojo-deep));color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;transition:filter .2s}
+.ep-btn:hover{filter:brightness(1.08)}
+.ep-olds{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ep-old{flex:1 1 150px;text-align:center;padding:11px 14px;border-radius:100px;border:1.5px solid #c9c9d0;background:#fff;color:#1c1c1e;font-weight:600;font-size:.95rem;text-decoration:none;transition:border-color .2s,color .2s}
+.ep-old:hover{border-color:var(--rojo);color:var(--rojo-deep)}
+.ep-card a:focus-visible,.ep-close:focus-visible{outline:3px solid var(--rojo-soft);outline-offset:2px}
+@media(max-width:480px){.ep-card{padding:26px 20px 20px}.ep-title{font-size:1.9rem}.ep-close{width:46px;height:46px}}
+
+/* Nota: documentos de 2026 y anteriores */
+.doc-note{font-size:.95rem;color:var(--gris);max-width:60ch;margin:1.3rem auto 0;text-align:center}
+.doc-note strong{color:#fff;font-weight:600}
+.doc-note a{color:var(--rojo-soft);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.doc-note-card{font-size:.88rem;margin:.9rem 0 0;text-align:left}
 
 /* Fix buscador de inmuebles en móvil: 1 columna para que no se monten los campos */
 @media (max-width: 640px){
